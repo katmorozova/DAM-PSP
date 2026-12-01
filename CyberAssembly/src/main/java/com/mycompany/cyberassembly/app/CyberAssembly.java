@@ -2,11 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  */
 
-package com.mycompany.cyberassembly;
+package com.mycompany.cyberassembly.app;
 
 /**
  *
- * @author ekmor
+ * @author Ekaterina Morozova
  */
 public class CyberAssembly {
 
