@@ -4,10 +4,55 @@
  */
 package com.mycompany.cyberassembly.model;
 
+import java.util.concurrent.Semaphore;
+
 /**
- *
- * @author ekmor
+ * Clase que gestiona los estaciones y los registros
+ * 
+ * @author Ekaterina Morozova
  */
 public class CentralSoldadura {
+    
+    private final Semaphore estacionesDisponibles;
+    private int soldadurasCompletadas = 0;
+    
+    public CentralSoldadura(int numEstaciones){
+        if(numEstaciones <= 0){
+            throw new IllegalArgumentException(
+                    "El número de estaciones debe ser mayor que 0"
+            );
+        }
+        this.estacionesDisponibles = new Semaphore(numEstaciones, true);
+    }
+    
+    //Método para iniciar trabajo en centro de la soldadura
+    public void iniciarSoldadura(String robotName) throws InterruptedException {
+        
+        estacionesDisponibles.acquire();
+        System.out.println("[SOLDADURA] - " + robotName + " ocupó una estación");
+    }
+    
+    //Método que finaliza el trabajo en el centro de la soldadura
+    public void finalizarSoldadura(String robotName){
+        synchronized(this) {
+            soldadurasCompletadas++;
+            System.out.println(
+                    "[SOLDADURA] - " + robotName + 
+                    " liberó una estación. Total completadas: " + 
+                    soldadurasCompletadas
+            );
+        }
+        estacionesDisponibles.release();
+    }
+    
+    //Método que devuelve las soldaduras completadas
+    public synchronized int getSoldadurasCompletadas(){
+        return soldadurasCompletadas;
+    }
+    
+    // Método para consultar cuántas estaciones están libres en este momento
+    public int getEstacionesDisponibles() {
+        return estacionesDisponibles.availablePermits();
+    }
     
 }

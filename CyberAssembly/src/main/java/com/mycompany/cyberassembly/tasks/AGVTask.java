@@ -5,8 +5,9 @@
 package com.mycompany.cyberassembly.tasks;
 
 /**
- *
- * @author ekmor
+ * Clase que gestiona transporte
+ * 
+ * @author Ekaterina Morozova
  */
 public class AGVTask {
     

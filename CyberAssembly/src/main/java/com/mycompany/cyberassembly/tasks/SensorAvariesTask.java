@@ -5,8 +5,11 @@
 package com.mycompany.cyberassembly.tasks;
 
 /**
- *
- * @author ekmor
+ * Clase que gestiona sensores de averias
+ * 
+ * Opcional(opcion B)
+ * 
+ * @author Ekaterina Morozova
  */
 public class SensorAvariesTask {
     

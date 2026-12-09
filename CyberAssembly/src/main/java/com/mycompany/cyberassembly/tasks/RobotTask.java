@@ -5,8 +5,9 @@
 package com.mycompany.cyberassembly.tasks;
 
 /**
- *
- * @author ekmor
+ * Clase que gestiona la lógica de los robots
+ * 
+ * @author Ekaterina Morozova
  */
 public class RobotTask {
     

@@ -5,8 +5,9 @@
 package com.mycompany.cyberassembly.view;
 
 /**
- *
- * @author ekmor
+ * Clase que muestra la información por la consola
+ * 
+ * @author Ekaterina Morozova
  */
 public class DashboardTask {
     
