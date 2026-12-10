@@ -25,6 +25,21 @@ public class CintaTransportadora {
         this.capacitat = capacitat;
     }
     
+    // Devuelve cantidad de baterías que hay en este momento en la cinta
+    public int getBateriesActuals() {
+        lock.lock();
+        try {
+            return bateriesActuals;
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    // Devuelve la capacidad máxima de la cinta
+    public int getCapacitat() {
+        return capacitat;
+    }
+    
     //Método para que los AGV coloquen batería
     public void colocarBateria() throws InterruptedException {
         lock.lock();
@@ -44,9 +59,9 @@ public class CintaTransportadora {
             lock.unlock();
         }
     }    
-    //Método para que los Robots recojan una bateria
-
     
+    
+    //Método para que los Robots recojan una bateria
     public void agafarBateria() throws InterruptedException{
         lock.lock();
         try{
