@@ -14,7 +14,9 @@ import java.util.concurrent.Semaphore;
 public class CentralSoldadura {
     
     private final Semaphore estacionesDisponibles;
+    private final Semaphore registroCentral = new Semaphore(1, true);
     private int soldadurasCompletadas = 0;
+    private int estacionesAveriadas = 0;
     
     public CentralSoldadura(int numEstaciones){
         if(numEstaciones <= 0){
@@ -27,7 +29,6 @@ public class CentralSoldadura {
     
     //Método para iniciar trabajo en centro de la soldadura
     public void iniciarSoldadura(String robotName) throws InterruptedException {
-        
         estacionesDisponibles.acquire();
         System.out.println("[SOLDADURA] - " + robotName + " ocupó una estación");
     }
@@ -45,6 +46,21 @@ public class CentralSoldadura {
         estacionesDisponibles.release();
     }
     
+    //Método para firmar el certificado de registro
+    public void firmarRegistro(String robotName)throws InterruptedException {
+        registroCentral.acquire();
+        try{
+            System.out.println(
+                    "[REGISTRO] - " +robotName+ 
+                            "está firmando el certificado de registro"
+            );
+            Thread.sleep(100);
+        } finally {
+            registroCentral.release();
+        }
+    }
+    
+    
     //Método que devuelve las soldaduras completadas
     public synchronized int getSoldadurasCompletadas(){
         return soldadurasCompletadas;
@@ -55,19 +71,29 @@ public class CentralSoldadura {
         return estacionesDisponibles.availablePermits();
     }
     
+    //Método para consultar número de estaciones pendientes de reparación
+    public synchronized int getEstacionesAveriadas(){
+        return estacionesAveriadas;
+    }
+    
     //Método para avisar sobre avería
     public void reportarAveria(String origen){
         if(estacionesDisponibles.tryAcquire()){
+            synchronized(this){
+                estacionesAveriadas++;
+            }
             System.out.println(
-                    "[\" + origen + \"] - "
+                    "[" +origen+ "] - "
                             + "¡Se ha detectado un fallo de funcionamiento! "
                             + "La estación ha quedado inoperativa"
             );
         }else{
-            System.out.println("[\" + origen + \"] - "
+            System.out.println("[" +origen+ "] - "
                     + "Se ha detectado un fallo en la estación activa"
             );
         }
     }
+    
+    //Método para reparar y reactivar una estación averiada
     
 }

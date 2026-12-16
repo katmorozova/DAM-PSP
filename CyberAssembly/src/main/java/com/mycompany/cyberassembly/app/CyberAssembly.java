@@ -9,6 +9,7 @@ import com.mycompany.cyberassembly.model.CintaTransportadora;
 import com.mycompany.cyberassembly.model.SupervisorCentral;
 import com.mycompany.cyberassembly.tasks.AGVTask;
 import com.mycompany.cyberassembly.tasks.RobotTask;
+import com.mycompany.cyberassembly.tasks.SensorAvariesTask;
 import com.mycompany.cyberassembly.view.DashboardTask;
 
 /**
@@ -32,15 +33,15 @@ public class CyberAssembly {
     
         //Tareas de Robots
         Thread robot1 = new Thread(
-                new RobotTask("Robot-1", cinta, central, 4), 
+                new RobotTask("Robot-1", cinta, central, supervisor, 4), 
                 "Robot-1"
         );
         Thread robot2 = new Thread(
-                new RobotTask("Robot-2", cinta, central, 4), 
+                new RobotTask("Robot-2", cinta, central,supervisor, 4), 
                 "Robot-2"
         );
         Thread robot3 = new Thread(
-                new RobotTask("Robot-3", cinta, central, 4), 
+                new RobotTask("Robot-3", cinta, central,supervisor, 4), 
                 "Robot-3"
         );
     
@@ -50,6 +51,13 @@ public class CyberAssembly {
                 "Dashboard"
         );
         
+        //Sensor de averías como hilo de demonio
+        Thread sensorThread = new Thread(
+                new SensorAvariesTask("Sensor-1", central, 1500, 3000)
+        );
+        sensorThread.setDaemon(true);
+        
+        sensorThread.start();
         agv1.start();
         agv2.start();
         robot1.start();
