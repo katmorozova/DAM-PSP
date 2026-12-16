@@ -55,4 +55,19 @@ public class CentralSoldadura {
         return estacionesDisponibles.availablePermits();
     }
     
+    //Método para avisar sobre avería
+    public void reportarAveria(String origen){
+        if(estacionesDisponibles.tryAcquire()){
+            System.out.println(
+                    "[\" + origen + \"] - "
+                            + "¡Se ha detectado un fallo de funcionamiento! "
+                            + "La estación ha quedado inoperativa"
+            );
+        }else{
+            System.out.println("[\" + origen + \"] - "
+                    + "Se ha detectado un fallo en la estación activa"
+            );
+        }
+    }
+    
 }
