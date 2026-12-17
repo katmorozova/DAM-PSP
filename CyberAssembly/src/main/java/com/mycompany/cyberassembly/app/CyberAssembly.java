@@ -5,11 +5,13 @@
 package com.mycompany.cyberassembly.app;
 
 import com.mycompany.cyberassembly.model.CentralSoldadura;
+import com.mycompany.cyberassembly.model.CentralSoldaduraAvaries;
 import com.mycompany.cyberassembly.model.CintaTransportadora;
 import com.mycompany.cyberassembly.model.SupervisorCentral;
 import com.mycompany.cyberassembly.tasks.AGVTask;
 import com.mycompany.cyberassembly.tasks.RobotTask;
 import com.mycompany.cyberassembly.tasks.SensorAvariesTask;
+import com.mycompany.cyberassembly.tasks.TecnicMantenimentTask;
 import com.mycompany.cyberassembly.view.DashboardTask;
 
 /**
@@ -24,6 +26,7 @@ public class CyberAssembly {
     public static void main(String[] args) {
         
         CentralSoldadura central = new CentralSoldadura(2);
+        CentralSoldaduraAvaries centralAvaries = new CentralSoldaduraAvaries(2);
         CintaTransportadora cinta = new CintaTransportadora(4);
         SupervisorCentral supervisor = new SupervisorCentral();
         
@@ -44,6 +47,11 @@ public class CyberAssembly {
                 new RobotTask("Robot-3", cinta, central,supervisor, 4), 
                 "Robot-3"
         );
+        
+        //Técnico de mantenimiento
+        Thread tecnicoManteniment = new Thread(
+                new TecnicMantenimentTask("Tecnico-1",centralAvaries),"Tecnico-1"
+        );
     
         //Dashboard
         Thread dashboard = new Thread(
@@ -57,7 +65,9 @@ public class CyberAssembly {
         );
         sensorThread.setDaemon(true);
         
+        //Aquí arrancamos los hilos de trabajo y supervisión
         sensorThread.start();
+        tecnicoManteniment.start();
         agv1.start();
         agv2.start();
         robot1.start();
@@ -80,12 +90,20 @@ public class CyberAssembly {
             robot2.join();
             robot3.join();
             
-            //Detenemos dashboard cuando se termine la producción
-            dashboard.interrupt();
-            dashboard.join();
         }catch(InterruptedException e){
             Thread.currentThread().interrupt();
             System.out.print("Hilo principal interrumpido: " + e.getMessage());
+        } finally {
+            // Detenemos tareas continuas al finalizar la producción
+            tecnicoManteniment.interrupt();
+            dashboard.interrupt();
+            
+            try{
+                tecnicoManteniment.join();
+                dashboard.join();
+            } catch (InterruptedException e){
+                Thread.currentThread().interrupt();
+            }
         }
         System.out.println("-----RESUMEN FINAL-----");
         System.out.println(
