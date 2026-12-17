@@ -46,7 +46,6 @@ public class SensorAvariesTask implements Runnable{
         try{
             //Repite mientras el hilo no haya sido marcado como interrumpido
             while(!Thread.currentThread().isInterrupted()){
-                // Calcula un tiempo de espera aleatorio dentro del rango
                 long esperaMs = ThreadLocalRandom.current()
                         .nextLong(minIntervaloMs, maxIntervaloMs + 1);
             Thread.sleep(esperaMs);
@@ -54,8 +53,8 @@ public class SensorAvariesTask implements Runnable{
             if(Thread.currentThread().isInterrupted()){
                 break;
             }
-            //Comunica a la central de soldadura que se ha producido una avería
-            centralSoldadura.reportarAveria(nombreSensor);
+            //Simula una avería en una estación disponible de la central
+            centralSoldadura.simularAveria(nombreSensor);
             }
         }catch(InterruptedException e){
             Thread.currentThread().isInterrupted();

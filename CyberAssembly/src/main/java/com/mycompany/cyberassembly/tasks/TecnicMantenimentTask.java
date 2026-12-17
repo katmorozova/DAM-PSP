@@ -4,7 +4,7 @@
  */
 package com.mycompany.cyberassembly.tasks;
 
-import com.mycompany.cyberassembly.model.CentralSoldaduraAvaries;
+import com.mycompany.cyberassembly.model.CentralSoldadura;
 
 /**
  * Clase que modela el turno de un técnico de mantenimiento: 
@@ -16,14 +16,19 @@ import com.mycompany.cyberassembly.model.CentralSoldaduraAvaries;
  */
 public class TecnicMantenimentTask implements Runnable{
 
-    private String nombre;
-    private CentralSoldaduraAvaries central;
+    private final String nombre;
+    private final CentralSoldadura central;
     
     
     public TecnicMantenimentTask(
             String nombre,
-            CentralSoldaduraAvaries central 
+            CentralSoldadura central 
     ){
+        if (central == null) {
+            throw new IllegalArgumentException(
+                    "La central de soldadura no puede ser nula"
+            );
+        }
         this.nombre = nombre;
         this.central = central;
 
@@ -34,7 +39,7 @@ public class TecnicMantenimentTask implements Runnable{
         try{
             while(!Thread.currentThread().isInterrupted()){
                 //Esperamos hasta que una estación se cambia su estado a AVERIADA
-                int idEstacio = central.esperarEstacioAvariada();
+                int idEstacio = central.esperarEstacionAvariada();
                 System.out.println(
                         "[MANTENIMIENTO] - " + nombre + 
                                 " ha empezado reparación de la estación #" +
@@ -42,7 +47,7 @@ public class TecnicMantenimentTask implements Runnable{
                 );
                 Thread.sleep(700);
                 // Marca la estación como reparada y notifica hilos en la espera
-                central.finalitzarReparacio(idEstacio);
+                central.finalizarReparacion(idEstacio);
             }
         }catch(InterruptedException e){
             Thread.currentThread().interrupt();

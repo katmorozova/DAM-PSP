@@ -5,7 +5,6 @@
 package com.mycompany.cyberassembly.app;
 
 import com.mycompany.cyberassembly.model.CentralSoldadura;
-import com.mycompany.cyberassembly.model.CentralSoldaduraAvaries;
 import com.mycompany.cyberassembly.model.CintaTransportadora;
 import com.mycompany.cyberassembly.model.SupervisorCentral;
 import com.mycompany.cyberassembly.tasks.AGVTask;
@@ -13,6 +12,7 @@ import com.mycompany.cyberassembly.tasks.RobotTask;
 import com.mycompany.cyberassembly.tasks.SensorAvariesTask;
 import com.mycompany.cyberassembly.tasks.TecnicMantenimentTask;
 import com.mycompany.cyberassembly.view.DashboardTask;
+import java.util.List;
 
 /**
  * Clase principal de la simulación CyberAssembly que coordina los hilos de
@@ -26,7 +26,6 @@ public class CyberAssembly {
     public static void main(String[] args) {
         
         CentralSoldadura central = new CentralSoldadura(2);
-        CentralSoldaduraAvaries centralAvaries = new CentralSoldaduraAvaries(2);
         CintaTransportadora cinta = new CintaTransportadora(4);
         SupervisorCentral supervisor = new SupervisorCentral();
         
@@ -48,14 +47,16 @@ public class CyberAssembly {
                 "Robot-3"
         );
         
+        List<Thread> robots = List.of(robot1, robot2, robot3);
+        
         //Técnico de mantenimiento
         Thread tecnicoManteniment = new Thread(
-                new TecnicMantenimentTask("Tecnico-1",centralAvaries),"Tecnico-1"
+                new TecnicMantenimentTask("Tecnico-1",central),"Tecnico-1"
         );
     
         //Dashboard
         Thread dashboard = new Thread(
-                new DashboardTask(cinta, central, 700), 
+                new DashboardTask(cinta, central, 700, robots), 
                 "Dashboard"
         );
         
@@ -113,6 +114,9 @@ public class CyberAssembly {
         );
         System.out.println(
                 "Estaciones disponibles: " + central.getEstacionesDisponibles()
+        );
+        System.out.println(
+                "Estaciones averiadas: " + central.getEstacionesAveriadas()
         );
         System.out.println(
                 "Soldaduras completadas: " + central.getSoldadurasCompletadas()

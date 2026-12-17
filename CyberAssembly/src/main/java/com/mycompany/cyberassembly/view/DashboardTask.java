@@ -6,6 +6,7 @@ package com.mycompany.cyberassembly.view;
 
 import com.mycompany.cyberassembly.model.CentralSoldadura;
 import com.mycompany.cyberassembly.model.CintaTransportadora;
+import java.util.List;
 
 /**
  * Clase que muestra la información por la consola
@@ -17,11 +18,13 @@ public class DashboardTask implements Runnable{
         private CintaTransportadora cinta;
         private CentralSoldadura centralSoldadura;
         private long intervaloMs;
+        private final List<Thread> robots;
         
         public DashboardTask(
                 CintaTransportadora cinta,
                 CentralSoldadura centralSoldadura,
-                long intervaloMs
+                long intervaloMs,
+                List<Thread> robots
         ){
         if(cinta == null){
             throw new IllegalArgumentException(
@@ -41,6 +44,7 @@ public class DashboardTask implements Runnable{
         this.cinta = cinta;
         this.centralSoldadura = centralSoldadura;
         this.intervaloMs = intervaloMs;
+        this.robots = robots;
         }
 
     @Override
@@ -52,7 +56,7 @@ public class DashboardTask implements Runnable{
                 Thread.sleep(intervaloMs);
             }
         }catch(InterruptedException e){
-            // Restaura la marca de interrupción del hilo si se interrumpe durante Thread.sleep
+            // Restaura la marca de interrupción del hilo si se interrumpe
             Thread.currentThread().interrupt();
         }finally{
             imprimirEstado();
@@ -65,16 +69,31 @@ public class DashboardTask implements Runnable{
     private void imprimirEstado(){
         int enCinta = cinta.getBateriesActuals();
         int capacidad = cinta.getCapacitat();
+        int ocupadas = centralSoldadura.getEstacionesOcupadas();
+        int averiadas = centralSoldadura.getEstacionesAveriadas();
+        int totalEstaciones = centralSoldadura.getNumEstaciones();
         int soldaduras = centralSoldadura.getSoldadurasCompletadas();
         
+        StringBuilder estadosRobots = new StringBuilder();
+        for(Thread robot : robots){
+            estadosRobots.append("[")
+                    .append(robot.getName())
+                    .append(": ")
+                    .append(robot.getState())
+                    .append("] ");
+        }
+        
         System.out.println(
-                "-----[DASHBOARD]----- \nCinta: " + enCinta + "/" + capacidad
-                + "\nSoldaduras completadas: " + soldaduras
+                "-----[DASHBOARD]----- \n"+ 
+                    "Cinta: " + enCinta + "/" + capacidad +
+                    " | Estaciones ocupadas: " + ocupadas + "/" + totalEstaciones +
+                    " | Averiadas: " + averiadas +
+                    " | Soldaduras completadas: " + soldaduras +
+                    "\nRobots: " + estadosRobots.toString().trim()
+                       
         );
     
     }
     
-    
 }
     
-

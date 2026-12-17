@@ -8,6 +8,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>26</maven.compiler.release>
-        <exec.mainClass>com.mycompany.cyberassembly.CyberAssembly</exec.mainClass>
+        <exec.mainClass>com.mycompany.cyberassembly.app.CyberAssembly</exec.mainClass>
+        <exec.args>-Dfile.encoding=UTF-8</exec.args>
     </properties>
 </project>

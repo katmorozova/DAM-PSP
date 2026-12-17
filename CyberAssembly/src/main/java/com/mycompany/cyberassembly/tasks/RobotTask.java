@@ -66,8 +66,8 @@ public class RobotTask implements Runnable{
                 supervisor.comprobarAlerta();
                 // Recoge una batería de la cinta o espera si está vacía
                 cinta.agafarBateria();
-                // Solicita y ocupa una estación de soldadura
-                centralSoldadura.iniciarSoldadura(nombre);
+                // Solicita y ocupa una estación de soldadura y obtiene su ID
+                int idEstacion = centralSoldadura.iniciarSoldadura(nombre);
                 
                 try{
                     int tiempoSoldaduraMs = ThreadLocalRandom
@@ -81,8 +81,10 @@ public class RobotTask implements Runnable{
                     Thread.sleep(tiempoSoldaduraMs);
                 }finally{
                     // Libera la estación al terminar o si se interrumpe
-                   centralSoldadura.finalizarSoldadura(nombre);
+                   centralSoldadura.finalizarSoldadura(nombre, idEstacion);
                 }
+                // Firma el certificado en el tablero central (mutex)
+                centralSoldadura.firmarRegistro(nombre);
         }
         System.out.println("[ROBOT] - " + nombre + " finalizó su turno");
         }catch(InterruptedException e){
